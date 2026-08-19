@@ -1,0 +1,96 @@
+<div class="page-container">
+  <!-- Left Section - Form -->
+  <div class="form-section">
+
+    <form (ngSubmit)="onFormsubmit()" [formGroup]="contactsForms">
+      <!-- <h1 class="py-10 font-extrabold text-5xl">
+        Add Contacts
+      </h1><i class="large material-icons">contacts</i> -->
+
+      <div class="heading-container">
+        <h1 class="py-10 font-bold text-3xl">
+          Add Contacts
+        </h1>
+
+        <i class="large material-icons heading_Icon">contacts</i>
+      </div>
+
+      <div class="example-container">
+        <mat-form-field>
+          <mat-label>name</mat-label>
+          <input matInput placeholder="name" formControlName="name" required>
+
+        </mat-form-field>
+
+
+      </div>
+
+      <div class="example-container">
+        <mat-form-field>
+          <mat-label>Enter your email</mat-label>
+          <input matInput placeholder="pat@example.com" formControlName="email">
+
+        </mat-form-field>
+
+      </div>
+
+      <div class="example-container">
+        <mat-form-field>
+          <mat-label>phone</mat-label>
+          <input matInput placeholder="phone" formControlName="phone" required>
+
+        </mat-form-field>
+
+
+      </div>
+      <div class="mt-2"><mat-checkbox formControlName="favorite">
+          Favorite
+        </mat-checkbox></div>
+
+      <div class="mt-2">
+        <button mat-stroked-button color="primary" type="submit">Add</button>
+      </div>
+    </form>
+  </div>
+
+
+  <!-- Right Section - Contacts -->
+  <div class="contacts-section">
+    <!-- <h1 class="title">Contacts</h1> -->
+    <div class="contacts-header">
+      <h1>Contacts</h1>
+    </div>
+    <ng-container *ngIf="contact$ | async as contacts">
+      <ng-container *ngIf="contacts.length > 0; else noContacts">
+        <mat-card *ngFor="let item of contacts; index as i" class="example-card">
+          <mat-card-header>
+            <mat-card-title class="contact-row_title">
+              <i class="large material-icons nameicon">account_circle</i>
+              <span class="name_text">{{ item.name }}</span>
+            </mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p class="contact-row">
+              <i class="large material-icons">mail_outline</i>
+              <span class="contact_text">{{ item.email }}</span>
+            </p>
+
+            <p class="contact-row">
+              <i class="large material-icons">phone</i>
+              <span class="contact_text">{{ item.phone }}</span>
+            </p>
+
+            <div class="mt-2">
+              <button mat-stroked-button class="deleteBtn" type="button" (click)="OnDelete(item.id)">Delete</button>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </ng-container>
+    </ng-container>
+
+    <ng-template #noContacts>
+      <p>No contact found</p>
+    </ng-template>
+  </div>
+
+</div>

@@ -1,0 +1,39 @@
+# Angular
+ContactUI/node_modules/
+ContactUI/dist/
+ContactUI/.angular/
+
+# =========================
+# ASP.NET Core - ContactApi
+# =========================
+ContactApi/bin/
+ContactApi/obj/
+
+# Visual Studio
+ContactApi/.vs/
+.vs/
+
+# Visual Studio user-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Logs
+*.log
+
+# =========================
+# Environment / secrets
+# =========================
+.env
+.env.*
+
+# =========================
+# OS generated files
+# =========================
+.DS_Store
+Thumbs.db
